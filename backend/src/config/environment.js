@@ -9,7 +9,7 @@ const __dirname = path.dirname(__filename);
 dotenv.config({ path: path.resolve(__dirname, '../../.env') });
 
 export const config = {
-  projectName: process.env.PROJECT_NAME || 'FireSafe 360',
+  projectName: process.env.PROJECT_NAME || 'AGNI SHIELD',
   port: parseInt(process.env.PORT, 10) || 3058,
   nodeEnv: process.env.NODE_ENV || 'development',
   corsOrigin: process.env.CORS_ORIGIN || 'http://localhost:5173',
@@ -20,7 +20,7 @@ export const config = {
 
   // Device settings
   deviceId: process.env.DEVICE_ID || 'ESP32-C3-FIRE-NODE-01',
-  deviceDisplayName: process.env.DEVICE_DISPLAY_NAME || 'FireSafe 360 Primary Monitor',
+  deviceDisplayName: process.env.DEVICE_DISPLAY_NAME || 'AGNI SHIELD Primary Monitor',
 
   // ThingSpeak settings
   thingspeak: {

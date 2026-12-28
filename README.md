@@ -1,4 +1,4 @@
-# FireSafe 360 - Detection & Environmental Monitoring System
+# AGNI SHIELD - Detection & Environmental Monitoring System
 
 **Project:** Aarvam '26 | **Target Builder:** Google Antigravity  
 **System Role:** Hardware-First IoT Environmental & Threat Detection Monitoring Layer
@@ -7,7 +7,7 @@
 
 ## 1. Overview & Core Philosophy
 
-**FireSafe 360** is a hardware-first monitoring platform designed to visualize and persist sensor readings transmitted by an **ESP32-C3** microcontroller node. 
+**AGNI SHIELD** is a hardware-first monitoring platform designed to visualize and persist sensor readings transmitted by an **ESP32-C3** microcontroller node. 
 
 The physical hardware collects environmental and detection signals, transmits them over Wi-Fi to a **ThingSpeak Free Tier** channel relay, and this local full-stack web application retrieves, deduplicates, stores in **MongoDB**, and renders the data in real-time and historical dashboards.
 
@@ -20,9 +20,9 @@ The physical hardware collects environmental and detection signals, transmits th
 ```mermaid
 flowchart LR
     A["ESP32-C3 Firmware Node\n(Sensors & Alert Logic)"] -->|Wi-Fi HTTP/REST| B["ThingSpeak Cloud Relay\n(Free Tier Channel)"]
-    B -->|Background Ingestion Poller\n(≥15s rate-safe)| C["FireSafe 360 Backend\n(Node.js / Express API)"]
+    B -->|Background Ingestion Poller\n(≥15s rate-safe)| C["AGNI SHIELD Backend\n(Node.js / Express API)"]
     C -->|Deduplication & Storage| D[("MongoDB Database\n& Resilient Cache")]
-    C -->|REST Endpoints\n(CORS-enabled)| E["FireSafe 360 Frontend\n(React + Tailwind Console)"]
+    C -->|REST Endpoints\n(CORS-enabled)| E["AGNI SHIELD Frontend\n(React + Tailwind Console)"]
 ```
 
 ---
@@ -49,7 +49,7 @@ flowchart LR
 
 1. **Node.js**: v18.0.0 or later (v20+ recommended).
 2. **MongoDB**: Local MongoDB Community Edition running on `mongodb://127.0.0.1:27017` **OR** a free [MongoDB Atlas](https://www.mongodb.com/cloud/atlas) cluster connection string.
-   > *Note:* If MongoDB is temporarily offline or not yet installed, FireSafe 360 automatically activates an **in-memory resilient store**, preventing backend crashes and allowing continuous monitoring.
+   > *Note:* If MongoDB is temporarily offline or not yet installed, AGNI SHIELD automatically activates an **in-memory resilient store**, preventing backend crashes and allowing continuous monitoring.
 3. **ThingSpeak Account**: A channel created on [ThingSpeak](https://thingspeak.com/) with field channels enabled.
 
 ---
@@ -168,7 +168,7 @@ Before final deployment, the hardware team must confirm:
 
 | Issue | Cause | Solution |
 |---|---|---|
-| **MongoDB Disconnected** | MongoDB service is not started on the host machine. | FireSafe 360 runs in **In-Memory Resilient Cache** automatically. To connect MongoDB, start `mongod` or provide a MongoDB Atlas URI in `backend/.env`. |
+| **MongoDB Disconnected** | MongoDB service is not started on the host machine. | AGNI SHIELD runs in **In-Memory Resilient Cache** automatically. To connect MongoDB, start `mongod` or provide a MongoDB Atlas URI in `backend/.env`. |
 | **Device Shows Offline** | No readings have been received from ThingSpeak within `OFFLINE_THRESHOLD_SECONDS` (default: 240s). | Check ESP32-C3 Wi-Fi connection and power. Ensure ESP32 is successfully publishing to ThingSpeak. |
 | **HTTP 429 Rate Limit** | Poll interval is faster than 15 seconds. | ThingSpeak Free tier enforces a strict 15s limit. Ensure `POLL_INTERVAL_SECONDS` is set to $\ge 15$ in `backend/.env` (default: 20s). |
 | **Duplicate Entries** | Poller requests feeds already saved. | Handled automatically: `sourceEntryId` has a unique constraint; duplicate records are safely ignored without throwing unhandled errors. |
@@ -176,4 +176,4 @@ Before final deployment, the hardware team must confirm:
 ---
 
 ## 10. License & Copyright
-Developed for **FireSafe 360** (Aarvam '26). All rights reserved.
+Developed for **AGNI SHIELD** (Aarvam '26). All rights reserved.

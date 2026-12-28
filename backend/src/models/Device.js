@@ -12,7 +12,7 @@ const deviceSchema = new mongoose.Schema(
     displayName: {
       type: String,
       required: true,
-      default: 'FireSafe 360 Primary Monitor',
+      default: 'AGNI SHIELD Primary Monitor',
     },
     createdAt: {
       type: Date,

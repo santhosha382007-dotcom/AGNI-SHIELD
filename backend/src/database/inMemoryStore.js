@@ -10,7 +10,7 @@ class InMemoryStore {
     this.events = [];
     this.device = {
       deviceId: 'ESP32-C3-FIRE-NODE-01',
-      displayName: 'FireSafe 360 Primary Monitor',
+      displayName: 'AGNI SHIELD Primary Monitor',
       createdAt: new Date(),
       lastSeenAt: null,
       firmwareVersion: 'v1.0.0-esp32c3',

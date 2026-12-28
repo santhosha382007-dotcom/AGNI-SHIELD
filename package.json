@@ -1,7 +1,7 @@
 {
-  "name": "firesafe-360",
+  "name": "agni-shield",
   "version": "1.0.0",
-  "description": "FireSafe 360 - Detection & Environmental Monitoring System (ESP32-C3 + ThingSpeak + MongoDB)",
+  "description": "AGNI SHIELD - Detection & Environmental Monitoring System (ESP32-C3 + ThingSpeak + MongoDB)",
   "type": "module",
   "scripts": {
     "install:all": "npm --prefix backend install && npm --prefix frontend install",
@@ -12,7 +12,7 @@
     "dev": "node start.js"
   },
   "keywords": [
-    "firesafe-360",
+    "agni-shield",
     "esp32-c3",
     "thingspeak",
     "mongodb",

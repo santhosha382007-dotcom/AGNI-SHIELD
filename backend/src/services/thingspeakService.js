@@ -66,7 +66,7 @@ class ThingSpeakService {
         signal: controller.signal,
         headers: {
           'Accept': 'application/json',
-          'User-Agent': 'FireSafe-360-Backend/1.0'
+          'User-Agent': 'AGNI-SHIELD-Backend/1.0'
         }
       });
 

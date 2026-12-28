@@ -12,7 +12,7 @@ const nodeCmd = isWindows ? 'node.exe' : 'node';
 const targetPort = process.env.PORT || '3058';
 
 console.log('====================================================');
-console.log(`  FireSafe 360 - Detection & Environmental Monitoring`);
+console.log(`  AGNI SHIELD - Detection & Environmental Monitoring`);
 console.log(`  Local UI:        http://localhost:5173/`);
 console.log(`  Local Backend:   http://localhost:${targetPort}/`);
 
@@ -44,7 +44,7 @@ const frontend = spawn(npmCmd, ['--prefix', 'frontend', 'run', 'dev', '--', '--h
 });
 
 const cleanup = () => {
-  console.log('\nStopping FireSafe 360 services...');
+  console.log('\nStopping AGNI SHIELD services...');
   try {
     backend.kill();
     frontend.kill();

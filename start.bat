@@ -1,10 +1,10 @@
 @echo off
 setlocal enabledelayedexpansion
-title FireSafe 360 - System Launcher (Network Enabled)
+title AGNI SHIELD - System Launcher (Network Enabled)
 color 0F
 
 echo ============================================================
-echo           FIRESAFE 360 - SYSTEM LAUNCHER
+echo           AGNI SHIELD - SYSTEM LAUNCHER
 echo      Aarvam '26 IoT Detection and Monitoring System
 echo ============================================================
 echo.

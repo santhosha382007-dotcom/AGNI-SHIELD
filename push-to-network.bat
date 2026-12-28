@@ -1,10 +1,10 @@
 @echo off
 setlocal enabledelayedexpansion
-title FireSafe 360 - Push to Network (Production Server)
+title AGNI SHIELD - Push to Network (Production Server)
 color 0B
 
 echo ============================================================
-echo           FIRESAFE 360 - PUSH TO NETWORK
+echo           AGNI SHIELD - PUSH TO NETWORK
 echo   Build Production Frontend & Host on Local Network (LAN)
 echo ============================================================
 echo.
@@ -44,9 +44,9 @@ echo [2/3] Checking network firewall configuration...
 net session >nul 2>&1
 if %errorlevel% equ 0 (
     echo [INFO] Administrator rights detected. Ensuring Windows Firewall rules exist...
-    netsh advfirewall firewall show rule name="FireSafe 360 Web Console" >nul 2>&1
+    netsh advfirewall firewall show rule name="AGNI SHIELD Web Console" >nul 2>&1
     if %errorlevel% neq 0 (
-        netsh advfirewall firewall add rule name="FireSafe 360 Web Console" dir=in action=allow protocol=TCP localport=3058,5173 profile=any >nul 2>&1
+        netsh advfirewall firewall add rule name="AGNI SHIELD Web Console" dir=in action=allow protocol=TCP localport=3058,5173 profile=any >nul 2>&1
         echo [OK] Windows Firewall rule added for TCP ports 3058, 5173.
     ) else (
         echo [OK] Windows Firewall rule already present.

@@ -1,7 +1,7 @@
 {
-  "name": "firesafe-360-backend",
+  "name": "agni-shield-backend",
   "version": "1.0.0",
-  "description": "Backend API and ThingSpeak ingestion service for FireSafe 360",
+  "description": "Backend API and ThingSpeak ingestion service for AGNI SHIELD",
   "main": "src/server.js",
   "type": "module",
   "scripts": {

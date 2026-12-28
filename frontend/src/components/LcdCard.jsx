@@ -3,13 +3,13 @@ import { Monitor } from 'lucide-react';
 
 export default function LcdCard({ reading, fieldRef = 'field7' }) {
   // If firmware publishes raw LCD text, use it; otherwise show dynamic mirror of current physical readings
-  let line1 = 'FireSafe 360';
+  let line1 = 'AGNI SHIELD';
   let line2 = 'READY & IDLE';
 
   if (reading) {
     if (reading.lcdText) {
       const parts = String(reading.lcdText).split('|');
-      line1 = (parts[0] || 'FireSafe 360').substring(0, 16);
+      line1 = (parts[0] || 'AGNI SHIELD').substring(0, 16);
       line2 = (parts[1] || 'MONITOR ACTIVE').substring(0, 16);
     } else {
       const tempStr = reading.temperatureC !== null && reading.temperatureC !== undefined ? `${reading.temperatureC}C` : '--C';

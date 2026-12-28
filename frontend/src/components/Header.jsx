@@ -80,7 +80,7 @@ export default function Header({
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <span className="font-bold text-lg text-white tracking-tight">FireSafe 360</span>
+                <span className="font-bold text-lg text-white tracking-tight">AGNI SHIELD</span>
               </div>
             </div>
           </div>

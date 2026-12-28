@@ -63,7 +63,7 @@ if (fs.existsSync(distPath)) {
   // Informational endpoint if frontend has not been compiled
   app.get('/', (req, res) => {
     res.json({
-      project: 'FireSafe 360',
+      project: 'AGNI SHIELD',
       description: 'Hardware-first detection & environmental monitoring system backend',
       version: '1.0.0',
       documentation: '/api/config/mappings',
@@ -85,7 +85,7 @@ app.use((err, req, res, next) => {
 // Start Server bound to all network interfaces
 const server = app.listen(config.port, '0.0.0.0', async () => {
   console.log(`====================================================`);
-  console.log(`  FireSafe 360 - Backend & Ingestion Service`);
+  console.log(`  AGNI SHIELD - Backend & Ingestion Service`);
   console.log(`  Environment: ${config.nodeEnv}`);
   console.log(`  Target Device ID: ${config.deviceId}`);
   console.log(`  Local Access:   http://localhost:${config.port}`);
@@ -119,7 +119,7 @@ const server = app.listen(config.port, '0.0.0.0', async () => {
 
 // Graceful termination
 const shutdown = () => {
-  console.log('\nShutting down FireSafe 360 backend gracefully...');
+  console.log('\nShutting down AGNI SHIELD backend gracefully...');
   ingestionService.stopScheduler();
   server.close(() => {
     console.log('HTTP server closed.');
