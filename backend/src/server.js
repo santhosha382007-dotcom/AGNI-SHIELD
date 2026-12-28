@@ -7,6 +7,8 @@ import { fileURLToPath } from 'url';
 import { config } from './config/environment.js';
 import { connectDatabase } from './database/connection.js';
 import { ingestionService } from './services/ingestionService.js';
+import { seedDemoData } from './services/demoSeedService.js';
+import { inMemoryStore } from './database/inMemoryStore.js';
 import apiRoutes from './routes/apiRoutes.js';
 import healthRoutes from './routes/healthRoutes.js';
 
@@ -100,6 +102,16 @@ const server = app.listen(config.port, '0.0.0.0', async () => {
 
   // Attempt MongoDB connection
   await connectDatabase();
+
+  // Seed initial dummy prototype data when store is empty (disable with SEED_DEMO_DATA=false)
+  if (process.env.SEED_DEMO_DATA !== 'false' && inMemoryStore.readings.length === 0) {
+    try {
+      const result = await seedDemoData(25);
+      console.log(`[Demo] Auto-seeded ${result.seededCount} DEMO DATA records (latest entry #${result.latestEntryId}).`);
+    } catch (err) {
+      console.warn('[Demo] Failed to auto-seed demo data:', err.message);
+    }
+  }
 
   // Start background ThingSpeak poller (respecting Free Tier rate limits)
   ingestionService.startScheduler();
