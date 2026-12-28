@@ -1,0 +1,23 @@
+{
+  "name": "firesafe-360",
+  "version": "1.0.0",
+  "description": "FireSafe 360 - Detection & Environmental Monitoring System (ESP32-C3 + ThingSpeak + MongoDB)",
+  "type": "module",
+  "scripts": {
+    "install:all": "npm --prefix backend install && npm --prefix frontend install",
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "build": "npm --prefix frontend run build",
+    "start": "node start.js"
+  },
+  "keywords": [
+    "firesafe-360",
+    "esp32-c3",
+    "thingspeak",
+    "mongodb",
+    "iot-monitoring",
+    "hardware-first"
+  ],
+  "author": "Aarvam '26 Team",
+  "license": "ISC"
+}
